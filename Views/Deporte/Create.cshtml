@@ -1,0 +1,25 @@
+﻿@model TSI.Practico.Web.Models.Deporte
+
+<h2>Crear Nuevo Deporte</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Nombre"></label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Cantidad de Jugadores</label>
+        <input asp-for="CantidadJugadores" type="number" class="form-control" />
+    </div>
+
+    <div class="form-check mt-3">
+        <input asp-for="EsOlimpico" class="form-check-input" />
+        <label class="form-check-label">¿Es Olímpico?</label>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

@@ -1,0 +1,34 @@
+﻿@model TSI.Practico.Web.Models.Confederacion
+
+@{
+    ViewData["Title"] = "Nueva Confederación";
+}
+
+<h2>Crear Nueva Confederación</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div class="form-group mb-3">
+                <label asp-for="Nombre" class="control-label">Nombre de la Confederación (ej: CONMEBOL)</label>
+                <input asp-for="Nombre" class="form-control" placeholder="Ingrese el nombre..." />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Region" class="control-label">Región Geográfica</label>
+                <input asp-for="Region" class="form-control" placeholder="Ej: Sudamérica" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="AnioFundacion" class="control-label">Año de Fundación</label>
+                <input asp-for="AnioFundacion" type="number" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <a asp-action="Index" class="btn btn-secondary">Volver al Listado</a>
+            </div>
+        </form>
+    </div>
+</div>

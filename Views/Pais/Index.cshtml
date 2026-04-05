@@ -1,0 +1,54 @@
+﻿@model List<TSI.Practico.Web.Models.Pais>
+
+<h1>Administración de Países</h1>
+
+<form method="get" asp-action="Index" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="buscar" value="@ViewBag.FiltroActual" class="form-control" placeholder="Buscar país..." />
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+@* Faltaba este botón para poder crear *@
+<p><a asp-action="Create" class="btn btn-success">Nuevo País</a></p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Fecha Afiliación</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Nombre</td>
+                    <td>@item.FechaAfiliacion.ToShortDateString()</td>
+                    <td>
+                        @* Agregamos Modificar *@
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Modificar</a>
+                       <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">No hay países para mostrar.</div>
+}
+
+<div class="mt-3">
+    @if (ViewBag.PaginaActual > 1)
+    {
+        <a asp-action="Index" asp-route-pagina="@(ViewBag.PaginaActual - 1)" asp-route-buscar="@ViewBag.FiltroActual" class="btn btn-outline-primary btn-sm">Anterior</a>
+    }
+    <span>Página @ViewBag.PaginaActual</span>
+    <a asp-action="Index" asp-route-pagina="@(ViewBag.PaginaActual + 1)" asp-route-buscar="@ViewBag.FiltroActual" class="btn btn-outline-primary btn-sm">Siguiente</a>
+</div>
