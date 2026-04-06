@@ -9,16 +9,28 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+// --- SECCIÓN DE SERVICIOS (Antes del builder.Build()) ---
+builder.Services.AddControllersWithViews(); // Ya lo tienes para MVC
+builder.Services.AddEndpointsApiExplorer(); // <--- AGREGAR ESTA
+builder.Services.AddSwaggerGen();           // <--- AGREGAR ESTA
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+/// 1. Esto ya lo tienes (Configuración de errores para Producción)
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
+}
+
+// 2. AGREGA ESTO AQUÍ (Configuración de Swagger para Desarrollo)
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "TSI Practico API v1");
+    });
 }
 
 app.UseHttpsRedirection();
