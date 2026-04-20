@@ -1,0 +1,22 @@
+﻿@model TSI.Practico.Web.Models.ViewModels.PaisFormViewModel
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Nombre del País</label>
+        <input asp-for="Pais.Nombre" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Fecha de Afiliación</label>
+        <input asp-for="Pais.FechaAfiliacion" type="date" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Confederación</label>
+        <select asp-for="Pais.ConfederacionId" asp-items="Model.Confederaciones" class="form-control">
+            <option value="">-- Seleccione una --</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">Guardar</button>
+</form>

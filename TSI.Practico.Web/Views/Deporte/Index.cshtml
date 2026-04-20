@@ -1,0 +1,47 @@
+﻿@model IEnumerable<TSI.Practico.Web.Models.Deporte>
+
+<h2>Gestión de Deportes</h2>
+
+<form method="get" asp-action="Index" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="buscar" value="@ViewBag.FiltroActual" class="form-control" placeholder="Buscar deporte..." />
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+<p><a asp-action="Create" class="btn btn-success">Nuevo Deporte</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>¿Es Olímpico?</th>
+            <th>Jugadores</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nombre</td>
+                <td>@(item.EsOlimpico ? "Sí" : "No")</td>
+                <td>@item.CantidadJugadores</td>
+                <td>
+                    @* LOS BOTONES DEBEN IR AQUÍ ADENTRO *@
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Modificar</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    @if (ViewBag.PaginaActual > 1)
+    {
+        <a asp-action="Index" asp-route-pagina="@(ViewBag.PaginaActual - 1)" asp-route-buscar="@ViewBag.FiltroActual">Anterior</a>
+    }
+    <span>Página @ViewBag.PaginaActual</span>
+    <a asp-action="Index" asp-route-pagina="@(ViewBag.PaginaActual + 1)" asp-route-buscar="@ViewBag.FiltroActual">Siguiente</a>
+</div>

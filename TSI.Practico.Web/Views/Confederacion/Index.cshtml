@@ -1,0 +1,46 @@
+﻿@model IEnumerable<TSI.Practico.Web.Models.Confederacion>
+
+<h2>Listado de Confederaciones</h2>
+
+<form method="get" asp-action="Index" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="buscar" value="@ViewBag.FiltroActual" class="form-control" placeholder="Buscar por nombre..." />
+        <button type="submit" class="btn btn-outline-secondary">Buscar</button>
+    </div>
+</form>
+
+<p><a asp-action="Create" class="btn btn-success">Nueva Confederación</a></p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Región</th>
+            <th>Sedes</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nombre</td>
+                <td>@item.Region</td>
+                <td>@item.AnioFundacion</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Modificar</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    @if (ViewBag.PaginaActual > 1)
+    {
+        <a asp-action="Index" asp-route-pagina="@(ViewBag.PaginaActual - 1)" asp-route-buscar="@ViewBag.FiltroActual">Anterior</a>
+    }
+    <span>Página @ViewBag.PaginaActual</span>
+    <a asp-action="Index" asp-route-pagina="@(ViewBag.PaginaActual + 1)" asp-route-buscar="@ViewBag.FiltroActual">Siguiente</a>
+</div>

@@ -1,0 +1,35 @@
+﻿@model TSI.Practico.Web.Models.Deporte
+
+
+
+<form asp-action="Edit" method="post">
+    @* CRÍTICO: Este campo oculto le dice al Service que el ID ya existe y debe actualizar *@
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Nombre"></label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+    
+
+    <div class="form-group">
+        <label>Cantidad de Jugadores</label>
+        <input asp-for="CantidadJugadores" type="number" class="form-control" />
+    </div>
+
+    <div class="form-check mt-3">
+        <input asp-for="EsOlimpico" class="form-check-input" />
+        <label class="form-check-label">¿Es Olímpico?</label>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+<form asp-action="Edit" method="post">
+    @* ¡ESTO ES LO QUE FALTA! *@
+    <input type="hidden" asp-for="Id" />
+    
+    @* ... resto de los campos ... *@
+</form>
