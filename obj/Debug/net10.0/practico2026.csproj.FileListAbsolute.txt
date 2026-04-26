@@ -1,8 +1,0 @@
-C:\Users\eric\source\repos\practico2026\obj\Debug\net10.0\rpswa.dswa.cache.json
-C:\Users\eric\source\repos\practico2026\obj\Debug\net10.0\practico2026.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\eric\source\repos\practico2026\obj\Debug\net10.0\practico2026.AssemblyInfoInputs.cache
-C:\Users\eric\source\repos\practico2026\obj\Debug\net10.0\practico2026.AssemblyInfo.cs
-C:\Users\eric\source\repos\practico2026\obj\Debug\net10.0\practico2026.csproj.CoreCompileInputs.cache
-C:\Users\eric\source\repos\practico2026\obj\Debug\net10.0\practico2026.MvcApplicationPartsAssemblyInfo.cache
-C:\Users\eric\source\repos\practico2026\obj\Debug\net10.0\practico2026.RazorAssemblyInfo.cache
-C:\Users\eric\source\repos\practico2026\obj\Debug\net10.0\practico2026.RazorAssemblyInfo.cs

@@ -18,7 +18,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TSI.Practico.MauiApp1")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+eb5427a2cc370151bd5a484afb188f70d5a16401")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+075e29943b7736b7d92640f08267ef0df4524cec")]
 [assembly: System.Reflection.AssemblyProductAttribute("TSI.Practico.MauiApp1")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TSI.Practico.MauiApp1")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
