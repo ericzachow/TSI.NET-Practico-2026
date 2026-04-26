@@ -1,0 +1,10 @@
+<api type="debug" assembly-name="TSI.Practico.MauiApp1" mvid="dd66bc1789194c4a953dcbb65b16e234">
+  <java-to-managed>
+    <entry java-name="crc6484cbc94a576b5b57/MainActivity" managed-name="TSI.Practico.MauiApp1.MainActivity, TSI.Practico.MauiApp1" managed-type-token-id="33554443" />
+    <entry java-name="crc6484cbc94a576b5b57/MainApplication" managed-name="TSI.Practico.MauiApp1.MainApplication, TSI.Practico.MauiApp1" managed-type-token-id="33554444" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc6484cbc94a576b5b57/MainActivity" managed-name="TSI.Practico.MauiApp1.MainActivity, TSI.Practico.MauiApp1" managed-type-token-id="33554443" />
+    <entry java-name="crc6484cbc94a576b5b57/MainApplication" managed-name="TSI.Practico.MauiApp1.MainApplication, TSI.Practico.MauiApp1" managed-type-token-id="33554444" />
+  </managed-to-java>
+</api>

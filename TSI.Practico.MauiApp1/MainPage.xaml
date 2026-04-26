@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:TSI.Practico.MauiApp1"
+             x:Class="TSI.Practico.MauiApp1.MainPage"
+             Title="Buscador de Países">
+
+    <Grid RowDefinitions="Auto, *" Padding="20" RowSpacing="20">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="Gestión de Países" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   TextColor="{StaticResource Primary}"/>
+
+            <HorizontalStackLayout Spacing="10">
+                <Entry x:Name="searchBar" 
+                       Placeholder="Ingrese nombre del país..." 
+                       WidthRequest="300"
+                       VerticalOptions="Center"/>
+
+                <Button x:Name="btnBuscar"
+                        Text="Buscar" 
+                        Clicked="OnSearchClicked"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        CornerRadius="5"
+                        WidthRequest="100"/>
+            </HorizontalStackLayout>
+            <BoxView HeightRequest="1" Color="LightGray" Margin="0,5,0,0"/>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" 
+                        x:Name="paisesCollection"
+                        EmptyView="No se encontraron resultados">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Pais">
+                    <Frame Margin="0,5" Padding="15" CornerRadius="8" HasShadow="True">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Nombre}" 
+                                   FontSize="18" 
+                                   FontAttributes="Bold" 
+                                   TextColor="Black"/>
+                            <Label Text="{Binding Confederacion}" 
+                                   FontSize="14" 
+                                   TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

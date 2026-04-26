@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="../TSI.Practico.MauiApp1/TSI.Practico.MauiApp1.csproj" Id="4f170e53-d0d1-45e1-bcdd-48d6e18c2887">
+    <Deploy Solution="Debug|*" />
+  </Project>
   <Project Path="TSI.Practico.Web.csproj" />
 </Solution>

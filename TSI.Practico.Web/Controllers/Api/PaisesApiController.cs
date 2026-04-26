@@ -28,11 +28,10 @@ namespace TSI.Practico.Web.Controllers.Api
         [HttpGet("buscar")]
         public async Task<ActionResult<IEnumerable<Pais>>> BuscarPaises([FromQuery] string nombre)
         {
-            if (string.IsNullOrEmpty(nombre)) return await GetPaises();
+            if (string.IsNullOrEmpty(nombre)) return await _context.Paises.ToListAsync();
 
-            // Forzamos a minúsculas en ambos lados para asegurar el match
             return await _context.Paises
-                .Include(p => p.Confederacion)
+                
                 .Where(p => p.Nombre.ToLower().Contains(nombre.ToLower()))
                 .ToListAsync();
         }
@@ -42,7 +41,7 @@ namespace TSI.Practico.Web.Controllers.Api
         [HttpGet("{id}")]
         public async Task<ActionResult<Pais>> GetPais(int id)
         {
-            // Cambiamos FindAsync por FirstOrDefault para poder usar Include
+            
             var pais = await _context.Paises
                 .Include(p => p.Confederacion)
                 .FirstOrDefaultAsync(m => m.Id == id);
@@ -59,7 +58,7 @@ namespace TSI.Practico.Web.Controllers.Api
             _context.Paises.Add(pais);
             await _context.SaveChangesAsync();
 
-            // Aquí usamos GetPais (en singular) que es el método de arriba
+            
             return CreatedAtAction(nameof(GetPais), new { id = pais.Id }, pais);
         }
 
